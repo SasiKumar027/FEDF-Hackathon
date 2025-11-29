@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EduWebinars</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>EduWebinars Platform</h1>
+    <nav>
+      <button id="showHomeBtn">Home</button>
+      <button id="showLoginBtn">Login</button>
+      <button id="showSignupBtn">Sign Up</button>
+      <span id="currentUser"></span>
+    </nav>
+  </header>
+
+  <!-- Home: public webinar list -->
+  <section id="homeSection">
+  <div class="home-hero">
+    <h2>Upcoming Webinars</h2>
+    <p class="home-subtitle">Learn live, revisit recordings, and track your growth.</p>
+  </div>
+  <div id="publicWebinarList"></div>
+</section>
+
+
+  <!-- Signup -->
+  <section id="signupSection" class="hidden">
+    <h2>Create Account</h2>
+    <form id="signupForm">
+      <label>Name: <input type="text" id="suName" required></label>
+      <label>Email: <input type="email" id="suEmail" required></label>
+      <label>Password: <input type="password" id="suPassword" required></label>
+      <label>Role:
+        <select id="suRole">
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+      </label>
+      <button type="submit">Sign Up</button>
+    </form>
+    <p id="signupMsg"></p>
+  </section>
+
+  <!-- Login -->
+<section id="loginSection" class="hidden">
+  <h2>Login</h2>
+  <form id="loginForm">
+    <label>Email: <input type="email" id="liEmail" required></label>
+    <label>Password: <input type="password" id="liPassword" required></label>
+    <button type="submit">Login</button>
+    <button type="button" id="forgotBtn" class="btn">Forgot password?</button>
+  </form>
+  <p id="loginMsg"></p>
+
+  <!-- OTP login form (shown after clicking Forgot password) -->
+  <form id="otpForm" class="hidden">
+    <h3>Login with OTP</h3>
+    <label>Email: <input type="email" id="otpEmail" required></label>
+    <label>OTP code: <input type="text" id="otpCode" maxlength="6" required></label>
+    <button type="button" id="sendOtpBtn" class="btn">Send OTP</button>
+    <button type="submit">Verify & Login</button>
+    <p id="otpMsg"></p>
+  </form>
+</section>
+
+
+  <!-- Admin dashboard -->
+  <section id="adminSection" class="hidden">
+    <h2>Admin Dashboard</h2>
+
+    <h3>Create Webinar</h3>
+    <form id="createWebinarForm">
+      <label>Title: <input type="text" id="wbTitle" required></label>
+      <label>Description: <input type="text" id="wbDesc" required></label>
+      <label>Date & Time: <input type="datetime-local" id="wbDate" required></label>
+      <label>Meeting Link: <input type="url" id="wbLink" required></label>
+      <label>Recording Link (optional): <input type="url" id="wbRecording"></label>
+      <button type="submit">Save Webinar</button>
+    </form>
+
+    <h3>Your Webinars</h3>
+    <div id="adminWebinarList"></div>
+  </section>
+
+  <!-- User dashboard -->
+  <section id="userSection" class="hidden">
+    <h2>User Dashboard</h2>
+    <div id="userWebinarList"></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
